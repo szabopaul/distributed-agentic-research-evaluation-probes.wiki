@@ -3,7 +3,7 @@ The goal of this project is to stand up a self-hosted pipeline for "deep researc
 ## Some assembly required
 
 The parts to be assembled are:
-- Self-hosted "AI" ([LLM](https://en.wikipedia.org/wiki/Large_language_model)) (Ollama in this case, which can expose OpenAI compliant models, provided you have the required hardware resources)
+- Self-hosted "AI" ([LLM](https://en.wikipedia.org/wiki/Large_language_model)) (Ollama in this case, which can expose [OpenAI spec](https://model-spec.openai.com/2025-12-18.html) compliant models, provided you have the required hardware resources)
 - Workflow management platform ([Apache Airflow](https://airflow.apache.org/)), which contains modules to connect to your chosen model, any external tools, "skills", etc.
 - Directed acyclic graphs (pipelines), or workflows which are a representation in code ([Python](https://en.wikipedia.org/wiki/Python_(programming_language)))
 
