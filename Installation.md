@@ -54,6 +54,6 @@ Create a connection to your OpenAI model compliant LLM via the Apache Airflow UI
 
 **Note:** "model" in extra JSON must be prefixed with "openai:", but you can use whatever model is desired, as long as it supports "thinking"
 
-### 10. Create your directed acyclic graph (DAG):
+### 10. Create your directed acyclic graph (DAG)
 
 **Note:** The default path for directed acyclic graphs (DAG) is "./dags/".
