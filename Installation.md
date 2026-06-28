@@ -36,7 +36,9 @@ uv is a fast Python package manager, written in Rust. Installation instructions 
 
 **Note:** On first run, the admin password will be echoed to terminal. After the first run, you can find it in the file simple_auth_manager_passwords.json.generated in the directory 
 
-### 9. Create Pydantic AI connection to your OpenAI model compliant LLM via the Apache Airflow UI at http://localhost:8080 (do not use "standalone" for production), using the following:
+### 9. Create Pydantic AI connection:
+
+Create a connection to your OpenAI model compliant LLM via the Apache Airflow UI at http://localhost:8080 (do not use "standalone" for production), using the following:
 
 - Connection Type: Pydantic AI
 - Connection ID: openai_default
