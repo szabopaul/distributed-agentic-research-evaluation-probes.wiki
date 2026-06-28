@@ -9,6 +9,6 @@ The parts to be assembled are:
 
 ### Why bother?
 
-The pattern shared by [mmajurski/(U.S.) NIST](https://github.com/usnistgov/agentic-research-evaluation-probes) in the repo this project was forked from contains an [example.py](http://github.com/usnistgov/agentic-research-evaluation-probes/blob/main/example.py). You run this from a terminal. It generates a report.md containing the (annotated) resulted "deep research", along with citations in a separate file. Everything is designed to be machine readable.
+The pattern shared by mmajurski/(U.S.) NIST in the [repo this project was forked from](https://github.com/usnistgov/agentic-research-evaluation-probes) contains an [example.py](http://github.com/usnistgov/agentic-research-evaluation-probes/blob/main/example.py). You run this from a terminal. It generates a report.md containing the (annotated) resulted "deep research", along with citations in a separate file. Everything is designed to be machine readable.
 
 The value of the shared pattern is that it contains everything required to do _**a whole lot more**_ ..what that means to you is an exercise left to the reader.
