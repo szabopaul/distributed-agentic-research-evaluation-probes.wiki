@@ -1,4 +1,4 @@
-Stub for the eddies of the project.
+You may find it valuable to read the following.
 
 ## DevOps
 
