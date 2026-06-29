@@ -1,4 +1,18 @@
-I'm using Ubuntu 24.04.4 LTS.
+I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz DDR3, Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz, SSD for the OS/models. The GPU is a NVIDIA GeForce GTX 1060 with 6GB VRAM, so I appear to be limited to LLMs of 8 billion parameters (or less).
+
+The LLMs are running on [Ollama](https://ollama.com/), which can be installed by running the following command:
+
+> `curl -fsSL https://ollama.com/install.sh | sh`
+
+Ollama is a wrapper for [llama.cpp](https://github.com/ggml-org/llama.cpp) by Georgi Gerganov. It abstracts away the configuration required to run llama.cpp via scripts which detect likely good choices and exposes OpenAI model compliant LLMs through an API endpoint or chat interface directly on the terminal. Ollama also [hosts](https://ollama.com/search) LLMs and allows you to effortlessly pick and choose a (tagged) model that suits your needs. In my case 6GB VRAM is a bottleneck. Replicating the flow presented by mmajurski/NIST requires a model that implements "thinking" (reasoning tokens).
+
+For me, that means `nemotron-3-nano:4b`.
+
+More information can be found [here](https://docs.ollama.com/quickstart).
+
+**Note:** _Before_ installing Ollama, install the NVIDIA drivers recommended for your graphics card. The rule of thumb seems to be that "if `nvidia-smi` returns results (rather than an error), you should be good to use your VRAM with Ollama".
+
+In my case, I installed Ollama before installing the NVIDIA drivers, assuming that they were detected by the Ubuntu installation process, since I selected "use third-party drivers" (enabling the restricted, multiverse apt package repositories), but this proved to be incorrect and Ollama threw an error explicitly identifying which drivers to install for my graphics card (580x), which is curious because `ubuntu-drivers devices` recommends the 535x "non-free" (NVIDIA). I have yet to benchmark performance on the 535x vs. the 580x (if they even work), because at this point I'm only looking for a working proof of concept.
 
 uv is a fast Python package manager, written in Rust. Installation instructions in detail are available [here](https://docs.astral.sh/uv/getting-started/installation/). It enables you to fetch dependencies ([libraries](https://en.wikipedia.org/wiki/Library_(computing))) from their official distribution sources faster than when using [pip](https://pypi.org/project/pip/) alone.
 
