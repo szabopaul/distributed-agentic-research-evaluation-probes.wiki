@@ -160,6 +160,12 @@ The DAG script that generated the response:
 
 **Note:** Ollama will automatically import the requested model in to memory and purge it if there are no requests after a delay which is configurable with the `OLLAMA_KEEP_ALIVE` environment variable, which you can set in the systemd unit file for the ollama service, or by passing it directly on launch. The duration of my manually triggered test run was a cold started 00:00:21.157, so ~21 seconds for a simple response from a prompted agent.
 
+### Ta-da 🎉
+
+You can monitor your GPU resource usage using `nvtop`, available from Ubuntu apt packages repository (top) and other system resources via `htop` directly at the terminal (bottom), multiplex the terminal windows using `screen` "split" for a quick dashboard, as shown in the following video:
+
+[Download](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/llm_example-run.mp4)
+
 ## Build 2 - Ollama, Airflow database and workers running on different hosts (distributed architecture)
 
 ## Build 3 - Ollama, Airflow database and workers running as Kubernetes Pods (distributed, containerized architecture)
