@@ -6,9 +6,27 @@ The LLMs are running on [Ollama](https://ollama.com/), which can be installed by
 
 Ollama is a wrapper for [llama.cpp](https://github.com/ggml-org/llama.cpp) by Georgi Gerganov. It abstracts away the configuration required to run llama.cpp via scripts which detect likely good choices and exposes OpenAI model compliant LLMs through a local API endpoint or chat interface directly on the terminal. Ollama also [hosts](https://ollama.com/search) LLMs and allows you to effortlessly pick and choose a (tagged) model that suits your needs. In my case 6GB VRAM is a bottleneck. Replicating the flow presented by mmajurski/NIST requires a model that implements "thinking" (reasoning tokens).
 
-For me, that means `nemotron-3-nano:4b`.
+For me, that means `nemotron-3-nano:4b`. Here is a screenshot of the Ollama site, "Models" section (**Note:** The search bar):
 
-More information can be found [here](https://docs.ollama.com/quickstart).
+![A screenshot of the Ollama site, Models section](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/Nemotron-3-Nano_on_Ollama-Models-1.png)
+
+^^Underlined in red is the "thinking" tag we're after (reasoning tokens)
+
+![Another screenshot of the Ollama site, Models section](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/Nemotron-3-Nano_on_Ollama-Models-2.png)
+
+^^Underlined in red is the default context length, which effectively represents how much memory running the model will require.
+
+**Note:** Ollama will happily run a model that uses more memory than can be provided by your physical VRAM. It does this by 1. Swapping to disk in the event you are constrained by mainboard memory (RAM) or 2. Using a combination of mainboard memory and GPU memory. By adjusting the model context size via the `OLLAMA_CONTEXT_LENGTH` environment variable, you can fine tune Ollama so that it makes most efficient use of your fastest components.
+
+The command `ollama ps` will show you how resources are being used, as in the following example:
+
+| NAME | ID | SIZE | PROCESSOR | CONTEXT | UNTIL |
+| ---- | -- | ---- | --------- | ------- | ----- |
+| nemotron-3-nano:4b | 6cc467f05439 | 5.0 GB | 100% GPU | 167936 | Forever |
+
+In order to get the highest memory use entirely on GPU, I came to use the value (164 x 1024) = 167936 through trial and error. The number 167936 is tokens, not MB, and the length of a token can vary from model to model.
+
+More information on getting started with Ollama can be found [here](https://docs.ollama.com/quickstart).
 
 **Note:** _Before_ installing Ollama, install the NVIDIA drivers recommended for your graphics card. The rule of thumb seems to be that "if `nvidia-smi` returns results (rather than an error), you should be good to use your VRAM with Ollama".
 
