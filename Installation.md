@@ -12,6 +12,8 @@ The LLMs are running on [Ollama](https://ollama.com/).
 
 > `curl -fsSL https://ollama.com/install.sh | sh`
 
+**Note:** For security, this is not how it will be installed for in-production environments.
+
 Ollama is a wrapper for [llama.cpp](https://github.com/ggml-org/llama.cpp) by Georgi Gerganov. It abstracts away the configuration required to run llama.cpp via scripts which detect likely good choices and exposes OpenAI model compliant LLMs through a local API endpoint or chat interface directly on the terminal. Ollama also [hosts](https://ollama.com/search) LLMs and allows you to effortlessly pick and choose a (tagged) model that suits your needs. In my case 6GB VRAM is a bottleneck. Replicating the flow presented by mmajurski/NIST requires a model that implements "thinking" (reasoning tokens).
 
 For me, that means `nemotron-3-nano:4b`. Here is a screenshot of the Ollama site, "Models" section:
@@ -47,6 +49,8 @@ uv is a fast Python package manager, written in Rust. Installation instructions 
 #### 1. Install uv
 
 > `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+**Note:** For security, this is not how it will be installed for in-production environments.
 
 #### 2. Create a directory for airflow at your desired location
 
