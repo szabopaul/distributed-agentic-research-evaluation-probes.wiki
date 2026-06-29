@@ -4,7 +4,9 @@ I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz
 
 ## Ollama
 
-The LLMs are running on [Ollama](https://ollama.com/), which can be installed by running the following command:
+The LLMs are running on [Ollama](https://ollama.com/).
+
+### 1. Install Ollama
 
 > `curl -fsSL https://ollama.com/install.sh | sh`
 
