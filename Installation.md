@@ -1,4 +1,4 @@
-I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz DDR3, Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz, SSD for the OS/models. The GPU is a NVIDIA GeForce GTX 1060 with 6GB VRAM, so I appear to be limited to LLMs of 8 billion parameters (or less).
+I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz DDR3, Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz, SSD for the OS + models. The GPU is a NVIDIA GeForce GTX 1060 with 6GB VRAM, so I appear to be limited to LLMs of 8 billion parameters (or less).
 
 The LLMs are running on [Ollama](https://ollama.com/), which can be installed by running the following command:
 
@@ -14,7 +14,7 @@ For me, that means `nemotron-3-nano:4b`. Here is a screenshot of the Ollama site
 
 ![Another screenshot of the Ollama site, Models section](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/Nemotron-3-Nano_on_Ollama-Models-2.png)
 
-^^Underlined in red is the default context length, which effectively represents how much memory running the model will require.
+^^Underlined in red is the default context length, which effectively represents how much memory running the model will require
 
 **Note:** Ollama will happily run a model that uses more memory than can be provided by your physical VRAM. It does this by 1. Swapping to disk in the event you are constrained by mainboard memory (RAM) or 2. Using a combination of mainboard memory and GPU memory. By adjusting the model context size via the `OLLAMA_CONTEXT_LENGTH` environment variable, you can fine tune Ollama so that it makes most efficient use of your fastest components.
 
@@ -28,7 +28,7 @@ In order to get the highest memory use entirely on GPU, I came to use the value 
 
 More information on getting started with Ollama can be found [here](https://docs.ollama.com/quickstart).
 
-**Note:** _Before_ installing Ollama, install the NVIDIA drivers recommended for your graphics card. The rule of thumb seems to be that "if `nvidia-smi` returns results (rather than an error), you should be good to use your VRAM with Ollama".
+**Note:** _Before_ installing Ollama, install the NVIDIA drivers recommended for your graphics card. The rule of thumb seems to be that "if `nvidia-smi` returns results (rather than an error), you should be good to use your GPU/VRAM with Ollama".
 
 In my case, I installed Ollama before installing the NVIDIA drivers, assuming that they were detected by the Ubuntu installation process, since I selected "use third-party drivers" (enabling the restricted, multiverse apt package repositories), but this proved to be incorrect and Ollama threw an error explicitly identifying which drivers to install for my graphics card (580x), which is curious because `ubuntu-drivers devices` recommends the 535x "non-free" (NVIDIA). I have yet to benchmark performance on the 535x vs. the 580x (if they even work), because at this point I'm only looking for a working proof of concept.
 
