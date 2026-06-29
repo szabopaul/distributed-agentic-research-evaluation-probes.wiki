@@ -2,13 +2,13 @@
 
 I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz DDR3, Intel i7-4790K CPU @ 4.00GHz, SSD for the OS + models. The GPU is a NVIDIA GeForce GTX 1060 with 6GB VRAM, so I appear to be limited to LLMs of 8 billion parameters (or less). This information is provided to get a sense of timing, and to show that experimenting with LLMs can be achieved on older hardware.
 
-# Build 1 - Ollama and Airflow running on the same host
+## Build 1 - Ollama and Airflow running on the same host
 
-## Ollama
+### Ollama
 
 The LLMs are running on [Ollama](https://ollama.com/).
 
-### 1. Install Ollama
+#### 1. Install Ollama
 
 > `curl -fsSL https://ollama.com/install.sh | sh`
 
@@ -40,45 +40,45 @@ More information on getting started with Ollama can be found [here](https://docs
 
 In my case, I installed Ollama before installing the NVIDIA drivers, assuming that they were detected by the Ubuntu installation process, since I selected "use third-party drivers" (enabling the restricted, multiverse apt package repositories), but this proved to be incorrect and Ollama threw an error explicitly identifying which drivers to install for my graphics card (580x), which is curious because `ubuntu-drivers devices` recommends the 535x "non-free" (NVIDIA). I have yet to benchmark performance on the 535x vs. the 580x (if they even work), because at this point I'm only looking for a working proof of concept.
 
-## Apache Airflow
+### Apache Airflow
 
 uv is a fast Python package manager, written in Rust. Installation instructions in detail are available [here](https://docs.astral.sh/uv/getting-started/installation/). It enables you to fetch dependencies ([libraries](https://en.wikipedia.org/wiki/Library_(computing))) from their official distribution sources faster than when using [pip](https://pypi.org/project/pip/) alone.
 
-### 1. Install uv
+#### 1. Install uv
 
 > `curl -LsSf https://astral.sh/uv/install.sh | sh`
 
-### 2. Create a directory for airflow at your desired location
+#### 2. Create a directory for airflow at your desired location
 
 > `mkdir airflow`
 
-### 3. Create virtual environment for airflow
+#### 3. Create virtual environment for airflow
 
 > `uv venv --python=3.12`
 
-### 4. Activate the newly created venv
+#### 4. Activate the newly created venv
 
 > `source .venv/bin/activate`
 
-### 5. Install airflow via uv
+#### 5. Install airflow via uv
 
 > `uv pip install "apache-airflow[celery]==3.2.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.2.2/constraints-3.12.txt"`
 
-### 6. Install openai provider for airflow
+#### 6. Install openai provider for airflow
 
 > `uv pip install apache-airflow-providers-openai`
 
-### 7. Install common ai module
+#### 7. Install common ai module
 
 > `uv pip install apache-airflow-providers-common-ai`
 
-### 8. Run airflow
+#### 8. Run airflow
 
 > `airflow standalone`
 
 **Note:** On first run, the admin password will be echoed to terminal. After the first run, you can find it in the file simple_auth_manager_passwords.json.generated in the directory 
 
-### 9. Create Pydantic AI connection
+#### 9. Create Pydantic AI connection
 
 Create a connection to your OpenAI model compliant LLM via the Apache Airflow UI at http://localhost:8080 (do not use "standalone" for production), using the following:
 
@@ -110,7 +110,7 @@ Screenshots:
 
 **Note:** "model" in extra JSON must be prefixed with "openai:", but you can use whatever model is desired, as long as it supports "thinking"
 
-### 10. Create your directed acyclic graph (DAG)
+#### 10. Create your directed acyclic graph (DAG)
 
 > Copy the [provided example](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/airflow/llm_example.py) to your dags path
 
@@ -160,12 +160,12 @@ The DAG script that generated the response:
 
 **Note:** Ollama will automatically import the requested model in to memory and purge it if there are no requests after a delay which is configurable with the `OLLAMA_KEEP_ALIVE` environment variable, which you can set in the systemd unit file for the ollama service, or by passing it directly on launch. The duration of my manually triggered test run was a cold started 00:00:21.157, so ~21 seconds for a simple response from a prompted agent.
 
-# Build 2 - Ollama, Airflow database and workers running on different hosts (distributed architecture)
+## Build 2 - Ollama, Airflow database and workers running on different hosts (distributed architecture)
 
-# Build 3 - Ollama, Airflow database and workers running as Kubernetes Pods (distributed, containerized architecture)
+## Build 3 - Ollama, Airflow database and workers running as Kubernetes Pods (distributed, containerized architecture)
 
-# Build 4 - Hardening and preparing for in-production (security consideration/overhaul), deployed using Infrastructure-as-Code (Ansible)
+## Build 4 - Hardening and preparing for in-production (security consideration/overhaul), deployed using Infrastructure-as-Code (Ansible)
 
-# Build 5 - Running on Digital Ocean ($)
+## Build 5 - Running on Digital Ocean ($)
 
-# Build 6 - Running on Google Cloud Platform ($$)
+## Build 6 - Running on Google Cloud Platform ($$)
