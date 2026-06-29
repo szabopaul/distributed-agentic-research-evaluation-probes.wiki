@@ -1,4 +1,8 @@
-I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz DDR3, Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz, SSD for the OS + models. The GPU is a NVIDIA GeForce GTX 1060 with 6GB VRAM, so I appear to be limited to LLMs of 8 billion parameters (or less).
+## Hardware information
+
+I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz DDR3, Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz, SSD for the OS + models. The GPU is a NVIDIA GeForce GTX 1060 with 6GB VRAM, so I appear to be limited to LLMs of 8 billion parameters (or less). This information is provided to get a sense of timing, and to show that experimenting with LLMs can be achieved on older hardware.
+
+## Ollama
 
 The LLMs are running on [Ollama](https://ollama.com/), which can be installed by running the following command:
 
@@ -31,6 +35,8 @@ More information on getting started with Ollama can be found [here](https://docs
 **Note:** _Before_ installing Ollama, install the NVIDIA drivers recommended for your graphics card. The rule of thumb seems to be that "if `nvidia-smi` returns results (rather than an error), you should be good to use your GPU/VRAM with Ollama".
 
 In my case, I installed Ollama before installing the NVIDIA drivers, assuming that they were detected by the Ubuntu installation process, since I selected "use third-party drivers" (enabling the restricted, multiverse apt package repositories), but this proved to be incorrect and Ollama threw an error explicitly identifying which drivers to install for my graphics card (580x), which is curious because `ubuntu-drivers devices` recommends the 535x "non-free" (NVIDIA). I have yet to benchmark performance on the 535x vs. the 580x (if they even work), because at this point I'm only looking for a working proof of concept.
+
+## Apache Airflow
 
 uv is a fast Python package manager, written in Rust. Installation instructions in detail are available [here](https://docs.astral.sh/uv/getting-started/installation/). It enables you to fetch dependencies ([libraries](https://en.wikipedia.org/wiki/Library_(computing))) from their official distribution sources faster than when using [pip](https://pypi.org/project/pip/) alone.
 
