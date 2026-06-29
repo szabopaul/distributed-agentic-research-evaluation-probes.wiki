@@ -92,6 +92,20 @@ Create a connection to your OpenAI model compliant LLM via the Apache Airflow UI
       }
 }`
 
+Screenshots:
+
+<img width="600" height="500" alt="Defining a Pydantic AI connection to your locally running LLM in Apache Airflow via the web UI" src="https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-connection-1.png" />
+
+^^Defining a Pydantic AI connection to your locally running LLM in Apache Airflow via the web UI
+
+<img width="600" height="500" alt="Standard fields" src="https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-connection-2.png" />
+
+^^Standard fields
+
+<img width="600" height="500" alt="Extra fields JSON" src="https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-connection-4.png" />
+
+^^Extra fields JSON
+
 **Note:** "model" in extra JSON must be prefixed with "openai:", but you can use whatever model is desired, as long as it supports "thinking"
 
 ### 10. Create your directed acyclic graph (DAG)
