@@ -30,7 +30,7 @@ The command `ollama ps` will show you how resources are being used, as in the fo
 | ---- | -- | ---- | --------- | ------- | ----- |
 | nemotron-3-nano:4b | 6cc467f05439 | 5.0 GB | 100% GPU | 167936 | Forever |
 
-In order to get the highest memory use entirely on GPU, I came to use the value (164 x 1024) = 167936 through trial and error. The number 167936 is tokens, not MB, and the length of a token can vary from model to model.
+In order to get the highest memory use entirely on GPU, I came to use the value (164 x 1024) = 167936 through trial and error. The number 167936 is tokens, not MB, and the length (size in bytes) of a token can vary from model to model.
 
 More information on getting started with Ollama can be found [here](https://docs.ollama.com/quickstart).
 
