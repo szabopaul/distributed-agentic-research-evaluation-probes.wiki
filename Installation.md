@@ -170,6 +170,9 @@ The DAG script that generated the response:
 
 You can monitor your GPU resource usage using `nvtop` (for NVIDIA graphics cards), available from Ubuntu apt packages repository (top) and other system resources via `htop` directly at the terminal (bottom), multiplex the terminal windows using `screen` "split" for a quick dashboard, as shown in the following video:
 
+![Frame of video as preview showing the spike](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/llm_exmaple-dag-monitored.png)
+^^The spike in the graph shows the Airflow DAG run
+
 [Download](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/llm_example-run.mp4)
 
 ## Build 2 - Ollama, Airflow database and workers running on different hosts (distributed architecture)
