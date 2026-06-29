@@ -68,6 +68,8 @@ uv is a fast Python package manager, written in Rust. Installation instructions 
 
 > `uv pip install "apache-airflow[celery]==3.2.2" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.2.2/constraints-3.12.txt"`
 
+**Note:** For security, this is not how it will be installed for in-production environments.
+
 #### 6. Install openai provider for airflow
 
 > `uv pip install apache-airflow-providers-openai`
