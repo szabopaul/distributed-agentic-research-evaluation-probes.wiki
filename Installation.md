@@ -122,7 +122,7 @@ Apache Airflow will scan the configurable DAGs path on a schedule:
 
 ..and import newly added files in to its internal database (sqlite):
 
-<img width="1200" height="600" alt="Airflow internal database for Tasks" src="https://airflow.apache.org/docs/task-sdk/stable/_images/airflow-3-task-sdk.png" />
+<img width="1400" height="600" alt="Airflow internal database for Tasks" src="https://airflow.apache.org/docs/task-sdk/stable/_images/airflow-3-task-sdk.png" />
 
 After a few moments, your DAG should have been imported into Airflow's internal database. The `airflow standalone` command provides a number of example DAGs), click on Dags in the left hand menu, and search for it by name (dag_id), "llm_test":
 
@@ -144,7 +144,7 @@ There are two subtasks defined in our DAG: `run_analyst_agent` and `format_repor
 
 ![The running run_analyst_agent task](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-5.png)
 
-Then completed, click on the instance of the `format_report` task which just completed:
+Then, once completed, click on the instance of the finished `format_report` task:
 
 ![The completed run](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-6.png)
 
