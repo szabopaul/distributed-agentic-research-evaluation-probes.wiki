@@ -1,5 +1,26 @@
 The goal of this project is to stand up a self-hosted pipeline for "deep research".
 
+## Roadmap
+
+- Stand up the infrastructure required to self-host a lab environment (security will be ok but not great, no expectation of consistent load of any kind, this will not be exposed to the public Internet):
+1. Ollama hosted OpenAI compliant model with "thinking" capability ✅
+2. Apache Airflow to host the workflow, captured in a directed acyclic graph (DAG) ✅
+- Fully replicate all functionality of mmajurski's [example.py](https://github.com/usnistgov/agentic-research-evaluation-probes/blob/main/example.py):
+> 1. Manager Agent
+> 2. Exhaustive Scanner
+> 3. Synthesis Manager
+> 4. Section Writers
+> 5. Evaluation Probes
+- Test under various conditions, attempt to identify areas that could be optimized
+- Distribute the optimized DAG to run on multiple workers with different specs, hosted on different networks
+- Tear it all down, write Infrastructure as Code (IaC) to spin up the project using Ansible or similar
+- Re-evaluate the architecture with security top of mind (hardening for in-production environments)
+- Airflow has a Kubernetes provider (`apache-airflow-providers-cncf-kubernetes`), re-architect the solution to run in Pods
+- Deploy to a cutting edge public cloud environment (Google Cloud Platform)
+- Document cost to run, apply FinOps to forecast for a likely enterprise scenario
+- Deploy to a budget public cloud platform (Digital Ocean)
+- Document cost to run, apply FinOps to forecast for a likely academic scenario
+
 ## Some assembly required
 
 The parts to be assembled are:
