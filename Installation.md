@@ -110,4 +110,48 @@ Screenshots:
 
 ### 10. Create your directed acyclic graph (DAG)
 
+> Copy the [provided example](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/airflow/llm_example.py) to your dags path
+
 **Note:** The default path for directed acyclic graphs (DAG) is "./dags/".
+
+Apache Airflow will scan the configurable DAGs path on a schedule:
+
+<img width="1000" height="600" alt="Apache Airflow Task SDK flow" src="https://airflow.apache.org/docs/task-sdk/stable/_images/airflow-2-approach.png" />
+
+**Note:** See [Airflow 2x Architecture](https://airflow.apache.org/docs/task-sdk/stable/index.html#airflow-2-x-architecture) from the source for more information.
+
+..and import newly added files in to its internal database (sqlite):
+
+<img width="1200" height="600" alt="Airflow internal database for Tasks" src="https://airflow.apache.org/docs/task-sdk/stable/_images/airflow-3-task-sdk.png" />
+
+After a few moments, your DAG should have been imported into Airflow's internal database. The `airflow standalone` command provides a number of example DAGs), click on Dags in the left hand menu, and search for it by name (dag_id), "llm_test":
+
+![Search for your DAG by name (dag_id) in the Airflow web UI](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-1.png)
+
+**Note:** The DAG version and a convenient button to rescan (reparse) for changes:
+
+![The Airflow DAG view with reparse button and version highlighted](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-2.png)
+
+Hit the Trigger button to manually trigger the task:
+
+![The Airflow DAG view with trigger button highlighted](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-3.png)
+
+Options can be specified once you expand the example, if desired. Click trigger to launch the task:
+
+![The trigger dialog](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-4.png)
+
+There are two subtasks defined in our DAG: `run_analyst_agent` and `format_report`, see the first task is running:
+
+![The running run_analyst_agent task](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-5.png)
+
+Then completed, click on the instance of the `format_report` task which just completed:
+
+![The completed run](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-6.png)
+
+The LLM response, formatted in JSON, for machine-readability:
+
+![The LLM response, formatted in JSON](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-7.png)
+
+The DAG script that generated the response:
+
+![The llm_example DAG code](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-8.png)
