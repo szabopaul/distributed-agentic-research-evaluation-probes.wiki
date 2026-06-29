@@ -2,6 +2,8 @@
 
 I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz DDR3, Intel i7-4790K CPU @ 4.00GHz, SSD for the OS + models. The GPU is a NVIDIA GeForce GTX 1060 with 6GB VRAM, so I appear to be limited to LLMs of 8 billion parameters (or less). This information is provided to get a sense of timing, and to show that experimenting with LLMs can be achieved on older hardware.
 
+# Build 1 - Ollama and Airflow running on the same host
+
 ## Ollama
 
 The LLMs are running on [Ollama](https://ollama.com/).
@@ -156,4 +158,14 @@ The DAG script that generated the response:
 
 ![The llm_example DAG code](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-8.png)
 
-**Note:** Ollama will automatically import the requested model in to memory and purge it if there are no requests after a delay which is configurable with the `OLLAMA_KEEP_ALIVE` environment variable, which you can set in the systemd unit file for the ollama service, or by passing it directly on launch. The duration of my manually triggered test run was a cold started 00:00:21.157, so ~21 seconds for a simple response from a prompted agent. 
+**Note:** Ollama will automatically import the requested model in to memory and purge it if there are no requests after a delay which is configurable with the `OLLAMA_KEEP_ALIVE` environment variable, which you can set in the systemd unit file for the ollama service, or by passing it directly on launch. The duration of my manually triggered test run was a cold started 00:00:21.157, so ~21 seconds for a simple response from a prompted agent.
+
+# Build 2 - Ollama, Airflow database and workers running on different hosts (distributed architecture)
+
+# Build 3 - Ollama, Airflow database and workers running as Kubernetes Pods (distributed, containerized architecture)
+
+# Build 4 - Hardening and preparing for in-production (security consideration/overhaul), deployed using Infrastructure-as-Code (Ansible)
+
+# Build 5 - Running on Digital Ocean ($)
+
+# Build 6 - Running on Google Cloud Platform ($$)
