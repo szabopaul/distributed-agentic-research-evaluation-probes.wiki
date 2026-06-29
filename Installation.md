@@ -16,8 +16,6 @@ Ollama is a wrapper for [llama.cpp](https://github.com/ggml-org/llama.cpp) by Ge
 
 For me, that means `nemotron-3-nano:4b`. Here is a screenshot of the Ollama site, "Models" section:
 
-**Note:** The search bar
-
 ![A screenshot of the Ollama site, Models section](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/Nemotron-3-Nano_on_Ollama-Models-1.png)
 
 ^^Underlined in red is the "thinking" tag we're after (reasoning tokens)
