@@ -168,7 +168,7 @@ The DAG script that generated the response:
 
 ### Ta-da 🎉
 
-You can monitor your GPU resource usage using `nvtop`, available from Ubuntu apt packages repository (top) and other system resources via `htop` directly at the terminal (bottom), multiplex the terminal windows using `screen` "split" for a quick dashboard, as shown in the following video:
+You can monitor your GPU resource usage using `nvtop` (for NVIDIA graphics cards), available from Ubuntu apt packages repository (top) and other system resources via `htop` directly at the terminal (bottom), multiplex the terminal windows using `screen` "split" for a quick dashboard, as shown in the following video:
 
 [Download](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/llm_example-run.mp4)
 
