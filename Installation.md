@@ -155,3 +155,5 @@ The LLM response, formatted in JSON, for machine-readability:
 The DAG script that generated the response:
 
 ![The llm_example DAG code](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-8.png)
+
+**Note:** Ollama will automatically import the requested model in to memory and purge it if there are no requests after a delay which is configurable with the `OLLAMA_KEEP_ALIVE` environment variable, which you can set in the systemd unit file for the ollama service, or by passing it directly on launch. The duration of my manually triggered test run was a cold started 00:00:21.157, so ~21 seconds for a simple response from a prompted agent. 
