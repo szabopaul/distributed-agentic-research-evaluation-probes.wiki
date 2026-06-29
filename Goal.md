@@ -3,7 +3,7 @@ The goal of this project is to stand up a self-hosted pipeline for "deep researc
 ## Roadmap
 
 - Stand up the infrastructure required to self-host a lab environment (security will be ok but not great, no expectation of consistent load of any kind, this will not be exposed to the public Internet):
-1. Ollama hosted OpenAI compliant model with "thinking" capability ✅
+1. Self-hosted OpenAI compliant model with "thinking" capability running with Ollama ✅
 2. Apache Airflow to host the workflow, captured in a directed acyclic graph (DAG) ✅
 - Fully replicate all functionality of mmajurski's [example.py](https://github.com/usnistgov/agentic-research-evaluation-probes/blob/main/example.py):
 > 1. Manager Agent
