@@ -128,7 +128,7 @@ After a few moments, your DAG should have been imported into Airflow's internal 
 
 ![Search for your DAG by name (dag_id) in the Airflow web UI](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-1.png)
 
-**Note:** The DAG version and a convenient button to rescan (reparse) for changes:
+**Note:** The DAG version and a convenient button to rescan (reparse) the file for changes:
 
 ![The Airflow DAG view with reparse button and version highlighted](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/airflow-llm-example-dag-2.png)
 
