@@ -4,7 +4,7 @@ The LLMs are running on [Ollama](https://ollama.com/), which can be installed by
 
 > `curl -fsSL https://ollama.com/install.sh | sh`
 
-Ollama is a wrapper for [llama.cpp](https://github.com/ggml-org/llama.cpp) by Georgi Gerganov. It abstracts away the configuration required to run llama.cpp via scripts which detect likely good choices and exposes OpenAI model compliant LLMs through an API endpoint or chat interface directly on the terminal. Ollama also [hosts](https://ollama.com/search) LLMs and allows you to effortlessly pick and choose a (tagged) model that suits your needs. In my case 6GB VRAM is a bottleneck. Replicating the flow presented by mmajurski/NIST requires a model that implements "thinking" (reasoning tokens).
+Ollama is a wrapper for [llama.cpp](https://github.com/ggml-org/llama.cpp) by Georgi Gerganov. It abstracts away the configuration required to run llama.cpp via scripts which detect likely good choices and exposes OpenAI model compliant LLMs through a local API endpoint or chat interface directly on the terminal. Ollama also [hosts](https://ollama.com/search) LLMs and allows you to effortlessly pick and choose a (tagged) model that suits your needs. In my case 6GB VRAM is a bottleneck. Replicating the flow presented by mmajurski/NIST requires a model that implements "thinking" (reasoning tokens).
 
 For me, that means `nemotron-3-nano:4b`.
 
