@@ -14,7 +14,9 @@ The LLMs are running on [Ollama](https://ollama.com/).
 
 Ollama is a wrapper for [llama.cpp](https://github.com/ggml-org/llama.cpp) by Georgi Gerganov. It abstracts away the configuration required to run llama.cpp via scripts which detect likely good choices and exposes OpenAI model compliant LLMs through a local API endpoint or chat interface directly on the terminal. Ollama also [hosts](https://ollama.com/search) LLMs and allows you to effortlessly pick and choose a (tagged) model that suits your needs. In my case 6GB VRAM is a bottleneck. Replicating the flow presented by mmajurski/NIST requires a model that implements "thinking" (reasoning tokens).
 
-For me, that means `nemotron-3-nano:4b`. Here is a screenshot of the Ollama site, "Models" section (**Note:** The search bar):
+For me, that means `nemotron-3-nano:4b`. Here is a screenshot of the Ollama site, "Models" section:
+
+**Note:** The search bar
 
 ![A screenshot of the Ollama site, Models section](https://github.com/szabopaul/distributed-agentic-research-evaluation-probes/blob/main/img/Nemotron-3-Nano_on_Ollama-Models-1.png)
 
