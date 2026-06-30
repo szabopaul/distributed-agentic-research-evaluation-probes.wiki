@@ -11,15 +11,15 @@ The goal of this project is to stand up a self-hosted pipeline for "deep researc
         > 3. Synthesis Manager
         > 4. Section Writers
         > 5. Evaluation Probes
-    - Test under various conditions, attempt to identify areas that could be optimized
-3. Distribute the optimized DAG to run on multiple workers with different specs, hosted on different networks
-4. Tear it all down, write Infrastructure as Code (IaC) to spin up the project using Ansible or similar
-5. Re-evaluate the architecture with security top of mind (hardening for in-production environments)
-6. Airflow has a Kubernetes provider (`apache-airflow-providers-cncf-kubernetes`), re-architect the solution to run in Pods
-7. Deploy to a cutting edge public cloud environment (Google Cloud Platform)
-8. Document cost to run, apply FinOps to optimize and forecast for a likely enterprise (rightsized infra) scenario
-9. Deploy to a budget public cloud platform (Digital Ocean)
-10. Document cost to run, apply FinOps to forecast for a likely academic (spot instances/best price) scenario
+3. Test under various conditions, attempt to identify areas that could be optimized
+4. Distribute the optimized DAG to run on multiple workers with different specs, hosted on different networks
+5. Tear it all down, write Infrastructure as Code (IaC) to spin up the project using Ansible or similar
+6. Re-evaluate the architecture with security top of mind (hardening for in-production environments)
+7. Airflow has a Kubernetes provider (`apache-airflow-providers-cncf-kubernetes`), re-architect the solution to run in Pods
+8. Deploy to a cutting edge public cloud environment (Google Cloud Platform)
+9. Document cost to run, apply FinOps to optimize and forecast for a likely enterprise (rightsized infra) scenario
+10. Deploy to a budget public cloud platform (Digital Ocean)
+11. Document cost to run, apply FinOps to forecast for a likely academic (spot instances/best price) scenario
 
 ## Some assembly required
 
