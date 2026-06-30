@@ -6,11 +6,11 @@ The goal of this project is to stand up a self-hosted pipeline for "deep researc
 1. Self-hosted OpenAI compliant model with "thinking" capability running with Ollama ✅
 2. Apache Airflow to host the workflow, captured in a directed acyclic graph (DAG) ✅
     - Fully replicate all functionality of mmajurski's [example.py](https://github.com/usnistgov/agentic-research-evaluation-probes/blob/main/example.py):
-> 1. Manager Agent
-> 2. Exhaustive Scanner
-> 3. Synthesis Manager
-> 4. Section Writers
-> 5. Evaluation Probes
+        > 1. Manager Agent
+        > 2. Exhaustive Scanner
+        > 3. Synthesis Manager
+        > 4. Section Writers
+        > 5. Evaluation Probes
     - Test under various conditions, attempt to identify areas that could be optimized
 3. Distribute the optimized DAG to run on multiple workers with different specs, hosted on different networks
 4. Tear it all down, write Infrastructure as Code (IaC) to spin up the project using Ansible or similar
