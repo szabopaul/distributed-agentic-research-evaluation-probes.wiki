@@ -179,7 +179,7 @@ You can monitor your GPU resource usage using `nvtop` (for NVIDIA graphics cards
 
 ## Build 3 - Ollama, Airflow database and workers running as Kubernetes Pods (distributed, containerized architecture)
 
-## Build 4 - Hardening and preparing for in-production (extra security considerations/overhaul), deployed using Infrastructure-as-Code (Ansible)
+## Build 4 - Hardening and preparing for in-production (extra security considerations/overhaul), deployed using Infrastructure-as-Code (Ansible + Terraform)
 
 ## Build 5 - Running on Digital Ocean ($)
 
