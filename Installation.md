@@ -28,11 +28,11 @@ For me, that means `nemotron-3-nano:4b`. Here is a screenshot of the Ollama site
 
 **Note:** Ollama will happily run a model that uses more memory than can be provided by your physical VRAM. It does this by 1. Swapping to disk in the event you are constrained by mainboard memory (RAM) or 2. Using a combination of mainboard memory and GPU memory. By adjusting the model context size via the `OLLAMA_CONTEXT_LENGTH` environment variable, you can fine tune Ollama so that it makes most efficient use of your fastest components.
 
-The command `ollama ps` will show you how resources are being used, as in the following example:
+The command `ollama ps` will show you how resources are being used, as in the following example output of the same:
 
-| NAME | ID | SIZE | PROCESSOR | CONTEXT | UNTIL |
-| ---- | -- | ---- | --------- | ------- | ----- |
-| nemotron-3-nano:4b | 6cc467f05439 | 5.0 GB | 100% GPU | 167936 | Forever |
+| NAME | ID | SIZE | PROCESSOR | CONTEXT |
+| ---- | -- | ---- | --------- | ------- |
+| nemotron-3-nano:4b | 6cc467f05439 | 5.0 GB | 100% GPU | 167936 |
 
 In order to get the highest memory use entirely on GPU, I came to use the value (164 x 1024) = 167936 through trial and error. The number 167936 is tokens, not MB, and the length (size in bytes) of a token can vary from model to model.
 
