@@ -3,7 +3,7 @@ The goal of this project is to stand up a self-hosted pipeline for "deep researc
 ## Roadmap
 
 - Stand up the infrastructure required to self-host a lab environment (security will be ok but not great, no expectation of consistent load of any kind, this will not be exposed to the public Internet):
-1. Self-hosted OpenAI compliant model with "thinking" capability running with Ollama ✅
+1. Self-hosted OpenAI compliant model with "thinking" capability running with ~~Ollama~~ llama.cpp ✅
 2. Apache Airflow to host the workflow, captured in a directed acyclic graph (DAG) ✅
     - Fully replicate all functionality of mmajurski's [example.py](https://github.com/usnistgov/agentic-research-evaluation-probes/blob/main/example.py):
         > 1. Manager Agent
@@ -24,7 +24,7 @@ The goal of this project is to stand up a self-hosted pipeline for "deep researc
 ## Some assembly required
 
 The parts to be assembled are:
-- Self-hosted "AI" ([LLM](https://en.wikipedia.org/wiki/Large_language_model)) (Ollama in this case, which can expose [OpenAI spec](https://github.com/openai/model_spec/blob/main/CHANGELOG.md) compliant models, provided you have the required hardware resources)
+- Self-hosted "AI" ([LLM](https://en.wikipedia.org/wiki/Large_language_model)) (~~Ollama~~ llama.cpp in this case, which can expose [OpenAI spec](https://github.com/openai/model_spec/blob/main/CHANGELOG.md) compliant models, provided you have the required hardware resources)
 - Workflow management platform ([Apache Airflow](https://airflow.apache.org/)), which contains modules to connect to your chosen model, any external tools, "skills", etc.
 - Directed acyclic graphs (pipelines), or workflows which are a representation in code ([Python](https://en.wikipedia.org/wiki/Python_(programming_language)))
 
