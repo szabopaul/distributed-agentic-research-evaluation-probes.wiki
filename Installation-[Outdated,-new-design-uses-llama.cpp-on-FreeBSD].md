@@ -1,3 +1,9 @@
+**Note:** These instructions no longer represent the actual solution, which uses [llama.cpp](https://github.com/ggml-org/llama.cpp) on FreeBSD. They can still be used to stand up a proof of concept if desired. This page will be updated once the finished state is reached.
+
+
+***
+
+
 ## Hardware information
 
 I'm using Ubuntu (server) 24.04.4 LTS on a ~10 year old machine with 32GB 800MHz DDR3, Intel i7-4790K CPU @ 4.00GHz, SSD for the OS + models. The GPU is a NVIDIA GeForce GTX 1060 with 6GB VRAM, so I appear to be limited to LLMs of 8 billion parameters (or less). This information is provided to get a sense of timing, and to show that experimenting with LLMs can be achieved on older hardware.
